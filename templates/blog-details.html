@@ -1,0 +1,225 @@
+{% extends 'base.html' %}
+{% load static%}
+
+{% block content %}
+
+  <div class="breadcrumb-wrapper" data-bg-src="{{news_img.img.url}}">
+    <div class="vs-balls vs-balls--screen" data-balls-bottom="-6px" data-balls-color="#ffffff"></div>
+    <div class="container">
+      <div class="breadcrumb-wrapper__content">
+        <h1 class="breadcrumb-wrapper__title">Maqola batafsil</h1>
+        <div class="breadcrumb-wrapper__menu--wrap">
+          <ul class="breadcrumb-wrapper__menu">
+            <li class="breadcrumb-wrapper__menu--item"><a href="/">Bosh sahifa</a></li>
+            <li class="breadcrumb-wrapper__menu--item">Blog / Batafsil</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="vs-section space space-extra-bottom">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          <div class="vs-blog vs-blog--single">
+            <div class="vs-blog__img--figure">
+              <a class="vs-blog__img--link" href="/">
+                <img src="{{news.img.url}}" alt="vs blog" class="vs-blog__img">
+              </a>
+            </div>
+            <div class="vs-blog__content">
+              <div class="vs-blog__meta">
+                <a class="vs-blog__meta--link" href="#">
+                  <i class="fa-regular fa-user"></i>{{news.user.first_name}}
+                </a>
+                <a class="vs-blog__meta--link" href="#">
+                  <i class="fa-regular fa-calendar-days"></i>{{news.date|date:"d. F Y"}}
+                </a>
+                <a class="vs-blog__meta--link" href="#">
+                  <i class="fa-regular fa-tag"></i>{{news.category.name}}
+                </a>
+              </div>
+              <h3 class="vs-blog__heading">{{news.title}}</h3>
+              <p>
+                {{news.description|linebreaksbr}}
+              </p>
+              <blockquote class="vs-quote">
+                <p>
+                  “{{mativation.mativation}} “
+                </p>
+                <cite>Maqola muallifi : {{news.user.first_name}}</cite>
+              </blockquote>
+              
+              <h4>{{news.title1}}</h4>
+              <p>{{news.description1|linebreaksbr}}</p>
+              <div class="row">
+                <div class="col-md-6">
+                  <figure>
+                    {% if news.img1 %}
+
+                        <img src="{{news.img1.url}}" alt="blog Details Image">
+                    {% else %}
+                         <img src="{{news.img.url}}" alt="blog Details Image">
+
+                    {% endif %}
+                  </figure>
+                </div>
+                <div class="col-md-6">
+                  <figure>
+                    {% if news.img2 %}
+
+                           <img src="{{news.img2.url}}" alt="blog Details Image">
+                    {% else %}
+                            <img src="{{news.img.url}}" alt="blog Details Image">
+
+                    {% endif %}
+                  </figure>
+                </div>
+              </div>
+              <div class="vs-blog__footer">
+                <img src="{% static 'assets/img/elements/vs-blog-ele1.svg' %}" alt="blog elements" class="vs-blog__footer--ele1" />
+                <div class="vs-blog__footer--cloud">
+                  <span class="vs-blog__footer--title"><i class="fa-solid fa-tags"></i>Teglar :</span>
+                  <div class="vs-blog__footer--list">
+                  {% for i in news.tag.all %}
+                    <a class="vs-blog__footer--links" href="#">{{i.name}}</a>
+                  {% endfor %}
+                  </div>
+                </div>
+                <div class="vs-blog__footer--share">
+                  <span class="vs-blog__footer--title">Ulashish :
+                                    <i class="fa-solid fa-share-nodes"></i>
+                                </span>
+                  <ul class="vs-blog__footer--share__list">
+                    <li>
+                      <a href="#" target="_blank">
+                        <i class="fa-brands fa-facebook-f"></i>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#" target="_blank">
+                        <i class="fa-brands fa-x-twitter"></i>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="ht#" target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#" target="_blank">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="">
+            <div class="">
+              
+            </div>
+            <div class="media-body">
+             
+            </div>
+          </div>
+          <div class="vs-comments-wrap">
+            
+          </div>
+          <div class="">
+            
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="sidebar-area">
+            <div class="widget widget--search">
+              <form action="#" class="wp-block-search">
+                <label class="wp-block-search__label">
+                  <img style="width:20px;height:20px;border-radius: 55%;" src="{{news.img.url}}" alt="icons">
+                  Izlash
+                </label>
+                <div class="wp-block-search__inside-wrapper">
+                  <input class="wp-block-search__input" id="wp-block-search__input-1" placeholder="Izlash" type="search" name="s">
+                  <button aria-label="Search" class="wp-block-search__button" type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                  </button>
+                </div>
+              </form>
+            </div>
+            <div class="widget">
+              <div class="widget_categories">
+                <h2 class="wp-block-heading">
+                <img src="{% static 'assets/img/icons/widget-icon-2.svg' %}" alt="icons">
+                  category
+                </h2>
+                <ul>
+                  {% for i  in category %}
+                  <li>
+                    <a href="/">{{i.name}}</a>
+                  </li>
+                 {% endfor %}
+                </ul>
+              </div>
+            </div>
+            <div class="widget">
+              <h2 class="wp-block-heading">
+                <img src="{% static 'assets/img/icons/widget-icon-2.svg' %}" alt="icons">
+               So'nggi maqolalar
+              </h2>
+              <div class="recent-post-wrap">
+                {% for i in news_r%}
+                <div class="recent-post">
+                  <div class="media-img">
+                    <a href="{% url 'news-detail' i.id %}">
+                      <img src="{{i.img.url}}" alt="Toddly Blog Recent Post Image">
+                    </a>
+                  </div>
+                  <div class="media-body">
+                    <div class="recent-post-meta">
+                      <a href="{% url 'news-detail' i.id %}">
+                        <i class="far fa-calendar-alt "></i>
+                        {{i.date|date:"d. F Y"}}
+                      </a>
+                    </div>
+                    <h4 class="post-title">
+                      <a href="{% url 'news-detail' i.id %}">{{i.title}}</a>
+                    </h4>
+                  </div>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+            <div class="widget">
+              <h2 class="wp-block-heading">
+                <img src="{% static 'assets/img/icons/widget-icon-2.svg' %}" alt="icons">
+                Teglar bo'yicha
+              </h2>
+              <div class="tagcloud">
+                {% for i in tag %}
+                <a href="#" class="tag-cloud-link">{{i.name}}</a>
+                {% endfor %}
+              </div>
+            </div>
+            <div class="sidebar-banner" data-bg-src="{% static 'assets/img/blog/blog-sidebar-bg.png' %}">
+              <span class="sidebar-banner__icon">
+                            <i class="fa-solid fa-envelope-open-text"></i>
+                        </span>
+              <span class="sidebar-banner__title--sub">Bizni</span>
+              <h4 class="sidebar-banner__title--main">kuzatishda davom eting</h4>
+              <input class="sidebar-banner__field" type="text" placeholder="Emailingizni kiriting">
+              <div class="d-flex">
+                <a href="cozntact.html" class="vs-btn sidebar-banner__btn w-100">
+                  <span class="vs-btn__border"></span>
+                  adminga murojat
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Blog End -->
+{% endblock content %}

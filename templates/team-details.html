@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+  <div class="breadcrumb-wrapper z-index-common overflow-hidden">
+    <div class="vs-balls vs-balls--screen" data-balls-bottom="-6px" data-balls-color="#ffffff"></div>
+    <div class="breadcrumb-wrapper__bg wow animate__fadeInUp" data-wow-delay="0.15s" data-vs-gsap-parallax-speed="2" data-vs-gsap-parallax-zoom>
+      <img src="{{teacher_img.img.url}}" alt="session bg" />
+    </div>
+    <div class="container">
+      <div class="breadcrumb-wrapper__content wow animate__fadeInUp" data-wow-delay="0.45s">
+        <h1 class="breadcrumb-wrapper__title">Ustoz haqida malumot</h1>
+        <div class="breadcrumb-wrapper__menu--wrap">
+          <ul class="breadcrumb-wrapper__menu">
+            <li class="breadcrumb-wrapper__menu--item"><a href="/">Asosiy sahifa</a></li>
+            <li class="breadcrumb-wrapper__menu--item">Ustoz haqida malumot</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Breadcrumb End -->
+  <!-- Blog -->
+  <section class="vs-section space space-extra-bottom bg-color6">
+    <div class="container">
+      <div class="row justify-content-center gx-40">
+        <div class="col-lg-8">
+          <div class="vs-blog vs-blog--single vs-class--details mb-30">
+            <div class="vs-blog__img--figure">
+              <a class="vs-blog__img--link" href="{{teacher.img_2.url}}">
+                <img src="{{teacher.img_2.url}}" alt="vs blog" class="vs-blog__img" />
+              </a>
+            </div>
+            <div class="vs-blog__content">
+              <h3 class="vs-blog__heading mb-10">Shaxsiy ma'lumotlar</h3>
+              <p>
+                {{teacher.information}}
+              </p>
+              <ul class="vs-list style2 pt-15 mb-35 column-count-2">
+                {% for i in teacher.tag.all %}
+                <li>{{i.name}}</li>
+                {% endfor %}
+              </ul>
+              <h3 class="h5">Malaka va ko‘nikmalar</h3>
+              <p>{{i.profisional_skills}}</p>
+              {% for i in teacher_skills %}
+                 <div class="progress-box">
+                <div class="progress-box__header">
+                  <h3 class="progress-box__title">{{i.name}}</h3>
+                  <span class="progress-box__number">{{i.daraja}}%</span>
+                </div>
+                <div class="progress-box__progress">
+                  <div class="progress-box__bar bg-color1" role="progressbar" data-width="{{i.daraja}}" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 75%;"></div>
+                </div>
+              </div>
+              {% endfor %}
+
+              <hr class="mb-25 mt-20">
+              <div class="vs-blog__footer mt-0 pt-0">
+                <div class="vs-blog__footer--cloud">
+                  <span class="vs-blog__footer--title"><i class="fa-solid fa-tags"></i>Teglar :</span>
+                  <div class="vs-blog__footer--list">
+                    {% for i in teacher.tag.all %}
+                    <a class="vs-blog__footer--links" href="/">{{i.name}}</a>
+                    {% empty %}
+                    <a class="vs-blog__footer--links" href="/">Teglar mavjud emas</a>
+                    {% endfor %}
+                  </div>
+                </div>
+                <div class="vs-blog__footer--share">
+                  <span class="vs-blog__footer--title">Ulashish :
+                                    <i class="fa-solid fa-share-nodes"></i>
+                                </span>
+                  <ul class="vs-blog__footer--share__list">
+                    <li>
+                      <a href="#" target="_blank">
+                        <i class="fa-brands fa-facebook-f"></i>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#" target="_blank">
+                        <i class="fa-brands fa-x-twitter"></i>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="ht#" target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#" target="_blank">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-30">
+          <div class="sidebar-area vs-class--sidebar ps-0">
+            <div class="widget bg-white p-0">
+              <div class="author-sidebar text-center">
+                <img class="author-sidebar__author-image w-100"  src="{{ teacher.img.url }}" alt="author">
+                <div class="author-sidebar__content">
+                  <h3 class="author-sidebar__title">{{teacher.firstname}}</h3>
+                  <div class="author-sidebar__schedule">
+                    <ul class="author-sidebar__schedule--list">
+                      <li>
+                        <span class="author-sidebar__timing">{{dars_kunlari}}</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="icon-call">
+                    <span class="icon-call__icon"><i class="fa-solid fa-phone-rotary"></i></span>
+                    <div class="icon-call__content">
+                      <a href="{{teacher.phone_number}}" class="icon-call__number">{{teacher.phone_number}}</a>
+                    </div>
+                  </div>
+                  <div class="icon-call">
+                    <span class="icon-call__icon">
+                                        <i class="fa-solid fa-envelopes"></i>
+                                    </span>
+                    <div class="icon-call__content">
+                      <a href="{{teacher.email}}" class="icon-call__number">{{teacher.email}}</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock content %}

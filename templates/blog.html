@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+
+{% load static %}
+{% block content %}
+
+  <!--==============================
+        Header layout 2
+    ==============================-->
+  <!-- Breadcrumb -->
+  <!-- Breadcrumb Style -->
+  <div class="breadcrumb-wrapper" data-bg-src="{{dars_img.img.url}}">
+    <div class="vs-balls vs-balls--screen" data-balls-bottom="-6px" data-balls-color="#ffffff"></div>
+    <div class="container">
+      <div class="breadcrumb-wrapper__content">
+        <h1 class="breadcrumb-wrapper__title">Yangiliklar</h1>
+        <div class="breadcrumb-wrapper__menu--wrap">
+          <ul class="breadcrumb-wrapper__menu">
+            <li class="breadcrumb-wrapper__menu--item"><a href="/">Asosiy sahifa</a></li>
+            <li class="breadcrumb-wrapper__menu--item">Bizning Yangiliklarimiz</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Breadcrumb Style End -->
+  <!-- Breadcrumb End -->
+  <!-- Blog -->
+  <section class="vs-section space space-extra-bottom">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          {% for i in news %}
+          <div class="vs-blog">
+            <img src="{% static 'assets/img/elements/vs-blog-ele1.svg' %}" alt="blog elements" class="vs-blog__ele1">
+            <div class="vs-blog__img--figure">
+              <a class="vs-blog__img--link" href="{% url  'news-detail' i.id%}">
+                <img src="{{i.img.url}}" alt="vs blog" class="vs-blog__img">
+              </a>
+            </div>
+            <div class="vs-blog__content">
+              <div class="vs-blog__meta">
+                <a class="vs-blog__meta--link" href="#">
+                  <i class="fa-regular fa-user"></i>{{i.user.first_name}}
+                </a>
+                <a class="vs-blog__meta--link" href="#">
+                  <i class="fa-regular fa-calendar-days"></i>{{i.date|date:"d. F Y"}}
+                </a>
+                <a class="vs-blog__meta--link" href="#">
+                  <i class="fa-regular fa-tag"></i>{{i.category.name}}
+                </a>
+              </div>
+              <a class="vs-blog__heading--link" href="{% url 'news-detail' i.id %}">
+                <h3 class="vs-blog__heading">{{i.title}}</h3>
+              </a>
+              <p class="vs-blog__desc">
+               {{i.description | truncatewords:'22'}}
+              </p>
+              <a href="{% url 'news-detail' i.id %}" class="vs-blog__link">
+                Batafsil o'qish<i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+         {% endfor %}
+          <div class="vs-pagination">
+            <a href="#" class="pagi-btn"><i class="fa-solid fa-angles-left"></i></a>
+            <ul>
+              <li><a href="#">1</a></li>
+              <li><a href="#">2</a></li>
+              <li><a href="#">...</a></li>
+              <li><a href="#">5</a></li>
+            </ul>
+            <a href="#" class="pagi-btn pagi-btn--next">
+              <i class="fa-solid fa-angles-right"></i>
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="sidebar-area">
+            
+          
+            <div class="widget">
+              <h2 class="wp-block-heading">
+                <img src="{% static 'assets/img/icons/widget-icon-2.svg' %}" alt="icons">
+                So'nggi maqolalar
+              </h2>
+              <div class="recent-post-wrap">
+ {% for i in news_r%}
+                <div class="recent-post">
+                  <div class="media-img">
+                    <a href="{% url 'news-detail' i.id %}">
+                      <img src="{{i.img.url}}" alt="Toddly Blog Recent Post Image">
+                    </a>
+                  </div>
+                  <div class="media-body">
+                    <div class="recent-post-meta">
+                      <a href="{% url 'news-detail' i.id %}">
+                        <i class="far fa-calendar-alt "></i>
+                        {{i.date|date:"d. F Y"}}
+                      </a>
+                    </div>
+                    <h4 class="post-title">
+                      <a href="{% url 'news-detail' i.id %}">{{i.title}}</a>
+                    </h4>
+                  </div>
+                </div>
+                {% endfor %}
+                </div>
+              </div>
+            </div>
+            <div class="widget">
+              <h2 class="wp-block-heading">
+                <img src="{% static 'assets/img/icons/widget-icon-2.svg' %}" alt="icons">
+                 Teglar Boyicha
+              </h2>
+              <div class="tagcloud">
+                {% for i in tag %}
+                <a href="#" class="tag-cloud-link">{{i.name}}</a>
+                {% endfor %}
+              </div>
+            </div>
+           
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock content %}
